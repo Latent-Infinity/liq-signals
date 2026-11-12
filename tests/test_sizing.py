@@ -47,7 +47,6 @@ def empty_portfolio() -> PortfolioState:
     """Portfolio with no positions."""
     return PortfolioState(
         cash=Decimal("100000"),
-        equity=Decimal("100000"),
         positions={},
         timestamp=datetime(2024, 1, 15, 10, 30, 0, tzinfo=UTC),
     )
@@ -58,7 +57,6 @@ def portfolio_with_long(now: datetime) -> PortfolioState:
     """Portfolio with a long position."""
     return PortfolioState(
         cash=Decimal("50000"),
-        equity=Decimal("100000"),
         positions={
             "BTC_USDT": Position(
                 symbol="BTC_USDT",
@@ -77,7 +75,6 @@ def portfolio_with_short(now: datetime) -> PortfolioState:
     """Portfolio with a short position."""
     return PortfolioState(
         cash=Decimal("150000"),
-        equity=Decimal("100000"),
         positions={
             "BTC_USDT": Position(
                 symbol="BTC_USDT",
@@ -700,7 +697,6 @@ class TestTargetWeightSizer:
         """Should raise error for zero equity."""
         portfolio = PortfolioState(
             cash=Decimal("0"),
-            equity=Decimal("0"),
             positions={},
             timestamp=now,
         )

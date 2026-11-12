@@ -19,7 +19,7 @@ from liq.signals import BaseSignalProvider, Signal, SignalProcessor, TargetWeigh
 def _has_liq_sim() -> bool:
     """Check if liq-sim is available in this environment."""
     try:
-        import liq.sim  # noqa: F401
+        import liq.sim  # noqa: F401  # ty: ignore[unresolved-import]  # optional, not a declared dependency
 
         return True
     except ImportError:
@@ -334,8 +334,11 @@ class TestBaselineEvaluability:
     )
     def test_passive_evaluable_through_simulator(self) -> None:
         """Full pipeline: PassiveBaseline → SignalProcessor → Simulator."""
-        from liq.sim.config import ProviderConfig, SimulatorConfig
-        from liq.sim.simulator import Simulator
+        from liq.sim.config import (  # ty: ignore[unresolved-import]
+            ProviderConfig,
+            SimulatorConfig,
+        )
+        from liq.sim.simulator import Simulator  # ty: ignore[unresolved-import]
 
         from liq.signals.baselines import PassiveBaseline
 
@@ -387,8 +390,11 @@ class TestBaselineEvaluability:
     )
     def test_naive_active_evaluable_through_simulator(self) -> None:
         """Full pipeline: NaiveActiveBaseline → SignalProcessor → Simulator."""
-        from liq.sim.config import ProviderConfig, SimulatorConfig
-        from liq.sim.simulator import Simulator
+        from liq.sim.config import (  # ty: ignore[unresolved-import]
+            ProviderConfig,
+            SimulatorConfig,
+        )
+        from liq.sim.simulator import Simulator  # ty: ignore[unresolved-import]
 
         from liq.signals.baselines import NaiveActiveBaseline
 

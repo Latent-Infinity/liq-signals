@@ -163,7 +163,7 @@ class FileSignalProvider(BaseSignalProvider):
                 yield Signal(
                     symbol=str(row.get("symbol", "")).upper(),
                     timestamp=ts,
-                    direction=direction,  # type: ignore[arg-type]
+                    direction=direction,  # ty: ignore[invalid-argument-type]  # file value, unvalidated as before
                     strength=strength,
                     target_weight=float(target_weight)
                     if target_weight not in (None, "")
@@ -203,7 +203,7 @@ class FileSignalProvider(BaseSignalProvider):
                 yield Signal(
                     symbol=str(row.get("symbol", "")).upper(),
                     timestamp=ts,
-                    direction=str(row.get("direction", "flat")).lower(),  # type: ignore[arg-type]
+                    direction=str(row.get("direction", "flat")).lower(),  # ty: ignore[invalid-argument-type]  # file value, unvalidated as before
                     strength=float(row.get("strength", 1.0)),
                     target_weight=row.get("target_weight"),
                     horizon=row.get("horizon"),
