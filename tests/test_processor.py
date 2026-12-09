@@ -35,7 +35,6 @@ def empty_portfolio(now: datetime) -> PortfolioState:
     """Portfolio with no positions."""
     return PortfolioState(
         cash=Decimal("100000"),
-        equity=Decimal("100000"),
         positions={},
         timestamp=now,
     )
@@ -46,7 +45,6 @@ def portfolio_with_long(now: datetime) -> PortfolioState:
     """Portfolio with a long position."""
     return PortfolioState(
         cash=Decimal("50000"),
-        equity=Decimal("100000"),
         positions={
             "BTC_USDT": Position(
                 symbol="BTC_USDT",

@@ -58,12 +58,12 @@ The `Signal` dataclass represents a trading signal (what to trade, not how much)
 from liq.signals import Signal
 
 signal = Signal(
-    symbol="BTC_USDT",           # Instrument symbol
+    symbol="BTC_USDT",  # Instrument symbol
     timestamp=datetime.now(tz),  # When signal was generated
-    direction="long",            # "long", "short", or "flat"
-    strength=0.8,                # Signal strength [0, 1], default 1.0
-    target_weight=0.1,           # Target portfolio weight (optional)
-    horizon=60,                  # Expected holding period in minutes (optional)
+    direction="long",  # "long", "short", or "flat"
+    strength=0.8,  # Signal strength [0, 1], default 1.0
+    target_weight=0.1,  # Target portfolio weight (optional)
+    horizon=60,  # Expected holding period in minutes (optional)
     metadata={"model": "lstm"},  # Custom metadata (optional)
 )
 
@@ -77,6 +77,7 @@ Implement the `SignalProvider` protocol to integrate any model or strategy:
 
 ```python
 from liq.signals import SignalProvider, BaseSignalProvider, Signal
+
 
 class MyStrategy(BaseSignalProvider):
     def __init__(self):
@@ -162,8 +163,8 @@ Computes quantity from target portfolio weight:
 from liq.signals import TargetWeightSizer
 
 sizer = TargetWeightSizer(
-    max_weight=0.2,        # Cap at 20% per position
-    min_order_value="100", # Filter orders < $100
+    max_weight=0.2,  # Cap at 20% per position
+    min_order_value="100",  # Filter orders < $100
 )
 
 # Signal with target_weight=0.1 and $100k equity at $50k/BTC
@@ -202,7 +203,7 @@ result = processor.process_signals(
 
 print(f"Orders: {len(result.orders)}")
 print(f"Skipped: {len(result.skipped)}")  # e.g., flat with no position
-print(f"Errors: {len(result.errors)}")    # e.g., missing price
+print(f"Errors: {len(result.errors)}")  # e.g., missing price
 ```
 
 ## Integration with liq-sim
@@ -261,7 +262,6 @@ from liq.signals import (
     # Signal data
     Signal,
     Direction,  # Literal["long", "short", "flat"]
-
     # Provider protocol
     SignalProvider,
     BaseSignalProvider,
@@ -276,11 +276,9 @@ from liq.signals import (
     # Protocol and types
     SignalSizer,
     OrderIntent,
-
     # Implementations
     FixedQuantitySizer,
     TargetWeightSizer,
-
     # Utilities
     signal_to_order_intent,
     direction_to_side,
@@ -301,9 +299,9 @@ from liq.signals import (
 
 ```python
 from liq.signals import (
-    SizingError,           # Base exception
-    InsufficientDataError, # Missing data
-    RiskConstraintError,   # Risk limit violated
-    InvalidSignalError,    # Malformed signal
+    SizingError,  # Base exception
+    InsufficientDataError,  # Missing data
+    RiskConstraintError,  # Risk limit violated
+    InvalidSignalError,  # Malformed signal
 )
 ```
